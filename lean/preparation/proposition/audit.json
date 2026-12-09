@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 the formula gives r/r=1. Shift zero permits every needed index to be represented in ℕ.",
+      "clause": "catalan-power-coefficient",
+      "conclusion": "Each matrix entry is the corresponding coefficient of the stated power of the Catalan generating series.",
+      "definitions": "Nat.choose computes the binomial coefficient. The casts embed the numerator, denominator and binomial coefficient into ℚ before division and multiplication.",
+      "dependencies": "This uses natural-number binomial coefficients and exact rational arithmetic.",
+      "hypotheses": "The target's k≥3 implies r≥6, so the denominator 2j+r is positive at every use.",
+      "nonvacuity": "At r=6 the first three coefficients are 1, 6 and 27.",
+      "quantifiers": "The source uses positive integer powers and nonnegative coefficient indices in (1). Every call in (22) has r=2k and j=i+j′ for natural row and column indices.",
+      "scope_and_credit": "Cigler records the standard coefficient identity in equation (1), citing Concrete Mathematics, equation (5.70).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib's empty determinant rule gives one at N=0. The first in-scope order is two, at n=0.",
+      "clause": "unshifted-hankel-determinant",
+      "conclusion": "The determinant agrees with D_{2k,0}(kn+2) from the preprint.",
+      "definitions": "The rational matrix entry at i,j uses the convolution coefficient indexed by i+j, which is the source's shift-zero specialization.",
+      "dependencies": "Mathlib supplies Matrix.of, the determinant over ℚ, and Matrix.det_fin_zero.",
+      "hypotheses": "The call in (22) uses positive power 2k and order kn+2≥2.",
+      "nonvacuity": "At k=3, n=0 the determinant is 27−6²=−9.",
+      "quantifiers": "For every natural order N, Fin N indexes both rows and columns from 0 through N−1.",
+      "scope_and_credit": "This is Cigler's equation (2) at shift zero with the adjacent empty determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the exponent vanishes and the order is two. At k=3 the residue from (23) also equals two and its extra exponent is 10.",
+      "clause": "residue-two-polynomial",
+      "conclusion": "The same polynomial evaluates to every value in the signed sequence. Rational coefficients give the source's assertion since polynomial interpolation on distinct integer inputs with rational outputs gives the unique coefficients in ℚ.",
+      "definitions": "The sign exponent is n times Nat.choose k 2, the power is 2k, the shift is zero, and the order is kn+2. Polynomial.eval uses the rational image of n.",
+      "dependencies": "The proposition uses exact rational polynomial evaluation and the preceding rational determinant definition.",
+      "hypotheses": "The lower bound is exactly the k≥3 in Conjecture 8. Equations (3) and (16) supply the indexing convention for n starting at zero.",
+      "nonvacuity": "Equation (20) exhibits the k=3 polynomial. At k=4, n=0, the signed determinants in (22) and (23) have values −20 and 216 respectively.",
+      "quantifiers": "For every integer k≥3 there is one polynomial p, chosen before the quantification over every nonnegative integer n.",
+      "scope_and_credit": "Cigler's equation (22) is the branch for order kn+2. The adjacent equation (23) uses order kn+k−1 and adds binomial(k+2,2) to the exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree at the smallest k, namely 3, is 3.",
+      "clause": "exact-degree",
+      "conclusion": "The degree equals precisely 3(k−2).",
+      "definitions": "Polynomial.degree takes values in WithBot ℕ. The finite value specifies ordinary exact degree and forces the polynomial to be nonzero.",
+      "dependencies": "Mathlib's Polynomial.degree expresses exact degree, including the separate bottom value at zero.",
+      "hypotheses": "Since k≥3, the natural-number subtraction k−2 agrees with the positive integer difference in print.",
+      "nonvacuity": "The cubic in (20) has a nonzero cubic coefficient, −3.",
+      "quantifiers": "The condition is imposed on the same polynomial that evaluates the entire signed sequence for each k≥3.",
+      "scope_and_credit": "The degree is the j=2 instance of the first formula in (19), where Cigler credits Ying Wang and Guoce Xin's Conjecture 10. The frozen target pairs it with Cigler's specific leading coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=3 the formula gives −(1/6)/2!·6²=−3. At k=4 the Bernoulli value changes sign and the coefficient is 256/45.",
+      "clause": "bernoulli-leading-coefficient",
+      "conclusion": "The leading coefficient is the negative Bernoulli quotient times the rational power (2k)^(2k−4), as in (24).",
+      "definitions": "Mathlib's rational bernoulli uses the same even-index values. Both occurrences of the Bernoulli index and exponent use the natural number 2k−4, and the factorial is cast into ℚ.",
+      "dependencies": "Mathlib provides Polynomial.leadingCoeff and rational Bernoulli numbers. The distinction between Bernoulli conventions at index one is outside the index range.",
+      "hypotheses": "The even index 2k−4 is at least 2, so natural subtraction realizes the stated difference and the factorial denominator is positive.",
+      "nonvacuity": "The k=3 value equals the cubic coefficient in (20). Independent exact determinant differences for k=4 and k=5 also give the specified coefficient on the sampled orders.",
+      "quantifiers": "For each k≥3 the leading coefficient is specified for the same polynomial as in the evaluation and degree clauses.",
+      "scope_and_credit": "Johann Cigler states the Bernoulli formula in (24) after comparing the normalized coefficients with the expansion of x cot x.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d1612cbc056cd7904f556da5c662ce3f409a32bff100362e74892f24d4fd0dc",
+  "repository": "lean4human/L4H-20261209-050201-3B06-CiglerConj8EvenSecondResidue",
+  "reviewer_operation": "site-review-CyvyqBpYj5Sm-qVyGdFIc8PLaRgqJSFYdt13Hw92nS0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The displayed expression (22) in Conjecture 8, p. 6 of arXiv:2308.07642v2, uses the sign exponent n times binomial(k,2) and the determinant order kn+2. Its shared concluding sentence prescribes the exact degree and equation (24) prescribes the Bernoulli leading coefficient. The frozen proposition includes both requirements and binds a single polynomial before ranging over n. Equations (1) through (3) fix the entries, determinant and indexing. Equation (16) fixes n as the polynomial variable. The title and target identify the residue-two clause. Credit for the prior degree formula and the k=3 example is recorded separately from Cigler's Bernoulli conjecture.",
+  "source_digest": "cfd514c3f07c66e876e8b64b1de47c4b32c7862c6189e85ec68fa2d57132c3c3",
+  "target_id": "proposition"
+}
