@@ -24,6 +24,30 @@
           "value": "这个猜想刻画了阶数为 kn+2 的行列式在符号修正后的多项式增长，并用伯努利数给出主导项的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n=0, where the order is 2. At k=3, the degree is 3 and the leading coefficient is −3. The determinant definition gives 1 at order 0.",
+        "correspondence": {
+          "conclusion": "One polynomial for each k agrees at all n with the sign-corrected determinant at order kn+2 and has exact degree 3(k−2) and leading coefficient (24).",
+          "correspondence": "The natural-number binders encode the nonnegative integer domains. Rational interpolation on 0 through 3(k−2) gives the equivalence with an interpretation using real or complex polynomials. The field casts preserve the coefficient formula, determinant and evaluations.",
+          "definitions": "The rational entries are the Catalan convolution coefficients (1) at unshifted nonnegative indices. The determinant over Fin N is (2) at shift zero. Mathlib's bernoulli agrees with the displayed even-index convention.",
+          "hypotheses": "The source's k starts at 3. The signed determinant sequence is indexed by n≥0, as in equations (3) and (16).",
+          "reviewer": "site-review-CyvyqBpYj5Sm-qVyGdFIc8PLaRgqJSFYdt13Hw92nS0",
+          "scope": "Equation (22) with both invariants from the shared conclusion of Conjecture 8. Equation (23) concerns a second order class kn+k−1 with its own sign. The hypotheses in this target put the two branches in the same class only when k=3.",
+          "source_statement": "Johann Cigler, Some experimental observations about Hankel determinants of convolution powers of Catalan numbers, arXiv:2308.07642v2, Section 2.1, p. 6, Conjecture 8, equations (22) and (24). Definitions are in equations (1) and (2), p. 1."
+        },
+        "dependencies": "Lean 4.35.0 elaborated the frozen target against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 with autoImplicit disabled. The imports supply rational polynomial degree and evaluation, determinants, and Bernoulli numbers.",
+        "domains": "The variables k,n, the convolution power and the determinant order are natural numbers. The polynomial coefficients and determinant entries lie in ℚ. The degree has a prescribed finite value in WithBot ℕ.",
+        "evidence": {
+          "audit_sha256": "1c884105be55862d673fc7d313029b9c2fbb287067792848d53995efad4a7239",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d1612cbc056cd7904f556da5c662ce3f409a32bff100362e74892f24d4fd0dc"
+        },
+        "nonvacuity": "The parameter pair k=3, n=0 gives −9. Equation (20) gives the cubic for that k at all n. For k=4 the two residue classes give distinct orders even at n=0.",
+        "preparer": "site-publication-0ad0e0ad2a16fb1c7b734db4d40fc2db71fdd25f",
+        "reviewer": "site-review-CyvyqBpYj5Sm-qVyGdFIc8PLaRgqJSFYdt13Hw92nS0",
+        "source_sha256": "cfd514c3f07c66e876e8b64b1de47c4b32c7862c6189e85ec68fa2d57132c3c3",
+        "target_digest": "7f87cd1d3c1a816e3fd81e1ca1e891bea2b071b4298d569e80773a150af59e5e"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "0ad0e0ad2a16fb1c7b734db4d40fc2db71fdd25f",
         "sha256": "cfd514c3f07c66e876e8b64b1de47c4b32c7862c6189e85ec68fa2d57132c3c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f87cd1d3c1a816e3fd81e1ca1e891bea2b071b4298d569e80773a150af59e5e"
     }
   }
